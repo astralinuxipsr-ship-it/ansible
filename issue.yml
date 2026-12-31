@@ -1,0 +1,16 @@
+---
+- name: Content Modification
+  hosts: all
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Modify Content
+      copy:
+        content: 'development'
+        dest: /etc/issue
+      when: inventory_hostname in groups ['dev']
+    - name: Modify Content
+      copy:
+        content: 'test'
+        dest: /etc/issue
+      when: inventory_hostname in groups ['test']
