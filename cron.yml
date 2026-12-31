@@ -1,0 +1,29 @@
+---
+- name: Create CRON Entry
+  hosts: dev
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Install Package
+      yum: 
+        name: cronie
+        state: latest
+    - name: start and enable
+      service:
+        name: crond
+        state: started
+        enabled: true
+    - name: Add user
+      user:
+        name: harry
+        state: present
+    - name: Assign Tasks
+      ansible.builtin.cron:
+        name: "Cron Job"
+        minute: "*/2"
+        job: logger "EX294 Exam is on Progress"
+        user: harry
+    - name: Restart Service
+      service:
+        name: httpd
+        state: restarted
