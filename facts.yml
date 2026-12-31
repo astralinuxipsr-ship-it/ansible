@@ -1,0 +1,35 @@
+---
+- name: Ansible Facts
+  hosts: all
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Copy File
+      copy:
+        src: /home/greg/ansible/output.txt
+        dest: /root/result.txt
+    - name: Hostname
+      ansible.builtin.replace:
+        path: /root/result.txt
+        regexp: '<HN>'
+        replace: '{{ ansible_facts.hostname }}' 
+    - name: Total Memory
+      ansible.builtin.replace:
+        path: /root/result.txt
+        regexp: '<TM>'
+        replace: '{{ ansible_facts.memtotal_mb }}'
+    - name: BIOS Version
+      ansible.builtin.replace:
+        path: /root/result.txt
+        regexp: '<BV>'
+        replace: '{{ ansible_facts.bios_version }}'
+    - name: SDA Size
+      ansible.builtin.replace:
+        path: /root/result.txt
+        regexp: '<SDA>'
+        replace: '{{ ansible_facts.devices.sda.size }}'
+    - name: SDB Size
+      ansible.builtin.replace:
+        path: /root/result.txt
+        regexp: '<SDB>'
+        replace: '{{ ansible_facts.devices.sdb.size }}'
