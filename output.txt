@@ -1,0 +1,5 @@
+Inventory Hostname = <HN>
+Total Memory = <TM>
+BIOS Version = <BV>
+SDA Size = <SDA>
+SDB Size = <SDB>
