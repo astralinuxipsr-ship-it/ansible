@@ -1,0 +1,32 @@
+---
+- name: Package Installation
+  hosts: ['dev,test']
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Install Packages
+      ansible.builtin.yum:
+        name:
+          - mariadb
+          - php
+        state: latest
+- name: Package Installation
+  hosts: dev
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Install Packages
+      ansible.builtin.yum:
+        name: '@RPM Development Tools'
+        state: latest
+- name: Package Updation
+  hosts: dev
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Update Packages
+      ansible.builtin.yum:
+        name: '*'
+        state: latest
+
+
