@@ -1,0 +1,45 @@
+---
+- name: User Management
+  hosts: dev
+  remote_user: greg
+  become: true
+  vars_files:
+    - /home/greg/ansible/vault.yml
+    - /home/greg/ansible/users_list.yml
+  tasks:
+    - name: Add Group
+      group:
+        name: devops
+        state: present
+    - name: Add users
+      user:
+        name: "{{ item.name }}"
+        password: "{{ pw_development | password_hash('sha512', 'MyFixedSalt') }}"
+        shell: /bin/bash
+        groups: devops
+        append: yes
+      when: item.job == 'development'
+      loop: "{{ users }}"
+- name: User Management
+  hosts: test
+  remote_user: greg
+  become: true
+  vars_files:
+    - /home/greg/ansible/vault.yml
+    - /home/greg/ansible/users_list.yml
+  tasks:
+    - name: Add Group
+      group:
+        name: fedora
+        state: present
+    - name: Add users
+      user:
+        name: "{{ item.name }}"
+        password: "{{ pw_manager | password_hash('sha512', 'MyFixedSalt') }}"
+        shell: /bin/bash
+        groups: fedora
+        append: yes
+      when: item.job == 'manager'
+      loop: "{{ users }}"
+
+
