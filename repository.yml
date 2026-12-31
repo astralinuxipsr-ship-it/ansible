@@ -1,0 +1,24 @@
+---
+- name: Repository Configuration
+  hosts: all
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Base Repo Configuration
+      ansible.builtin.yum_repository:
+        name: EX294_BASE
+        description: EX294_BASE_REPO
+        file: yum
+        baseurl: http://content.example.com/rhel10.0/x86_64/dvd/BaseOS
+        enabled: true
+        gpgcheck: no
+    - name: Base Repo Configuration
+      ansible.builtin.yum_repository:
+        name: EX294_APP
+        description: EX294_APP_REPO
+        file: yum
+        baseurl: http://content.example.com/rhel10.0/x86_64/dvd/AppStream
+        enabled: true
+        gpgcheck: no
+
+
