@@ -1,0 +1,53 @@
+---
+- name: Webserver Creation
+  hosts: dev
+  remote_user: greg
+  become: true
+  tasks:
+    - name: Install Packages
+      yum:
+        name:
+          - httpd
+          - firewalld
+        state: latest
+    - name: start and enable httpd
+      service:
+        name: httpd
+        state: started
+        enabled: true
+    - name: start and enable firewalld
+      service:
+        name: firewalld
+        state: started
+        enabled: true
+    - name: Add firewall
+      firewalld:
+        service: http
+        immediate: yes
+        permanent: true
+        state: enabled
+    - name: Create directory
+      file:
+        path: /webdev
+        state: directory
+        setype: httpd_sys_content_t
+    - name: Create file
+      file:
+        path: /webdev/index.html
+        state: touch
+        setype: httpd_sys_content_t
+    - name: Add content
+      copy:
+        content: 'development'
+        dest: /webdev/index.html
+      notify: restart httpd
+    - name: Create Link
+      file:
+        src: /webdev
+        dest: /var/www/html/webdev
+        state: link
+  handlers:
+    - name: restart httpd
+      service:
+        name: httpd
+        state: restarted
