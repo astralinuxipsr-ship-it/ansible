@@ -1,0 +1,9 @@
+users:
+- name: joe
+  job: development
+- name: jeni
+  job: manager
+- name: sam
+  job: development
+- name: blessy
+  job: manager
