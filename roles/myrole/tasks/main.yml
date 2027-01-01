@@ -1,0 +1,31 @@
+---
+# tasks file for myrole
+- name: Install Packages
+  yum:
+    name:
+      - httpd
+      - firewalld
+    state: latest
+- name: start and enable httpd
+  service:
+    name: httpd
+    state: started
+    enabled: true
+- name: start and enable firewalld
+  service:
+    name: firewalld
+    state: started
+    enabled: true
+- name: Add content
+  template:
+    src: index.j2
+    dest: /var/www/html/index.html
+  notify: restart httpd
+- name: Add firewall
+  firewalld:
+    service: http
+    immediate: yes
+    permanent: true
+    state: enabled
+
+
