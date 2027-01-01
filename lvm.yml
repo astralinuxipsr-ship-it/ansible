@@ -1,0 +1,34 @@
+---
+- name: LVM Creation
+  hosts: all
+  remote_user: greg
+  become: true
+  vars:
+    - myvg: research
+  tasks:
+    - name: Display the Error Message
+      fail:
+        msg: "Volume group research is not found"
+      when: myvg not in ansible_lvm.vgs
+    - name: Create LVM of size 1500M
+      lvol:
+        vg: research
+        lv: data
+        size: 1500m
+      register: reg1
+      ignore_errors: yes
+    - name: Create LVM of size 800
+      lvol:
+        vg: research
+        lv: data
+        size: 800m
+      when: reg1 is failed
+    - name: Display the Message
+      debug:
+        msg: "Vg not have sufficient space for creating 1500M lvm"
+      when: reg1 is failed
+    - name: Add file system
+      filesystem:
+        fstype: ext4
+        dev: /dev/research/data
+ 
