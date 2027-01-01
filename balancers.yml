@@ -1,0 +1,21 @@
+---
+- name: Gather facts
+  hosts: prod
+  remote_user: greg
+  become: true
+  gather_facts: yes
+
+- name: balancer role
+  hosts: balancers
+  remote_user: greg
+  become: true
+  roles:
+    - balancer
+
+- name: phpinfo role
+  hosts: prod
+  remote_user: greg
+  become: true
+  roles:
+    - phpinfo
+
