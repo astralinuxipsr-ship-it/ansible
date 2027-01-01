@@ -1,0 +1,5 @@
+---
+- src: http://www.content.example.com/rhgls/balancer
+  name: balancer
+- src: http://www.content.example.com/rhgls/phpinfo
+  name: phpinfo
